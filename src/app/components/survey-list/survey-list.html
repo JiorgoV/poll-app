@@ -9,8 +9,11 @@
 
         <div class="survey-list__dropdown">
             <button type="button" class="survey-list__dropdown-btn" (click)="toggleDropdown()">
-                Sort by categories ▼
+                Sort by categories {{ isDropdownOpen() ? '▲' : '▼' }}
             </button>
+            @if (selectedCategory() !== 'All') {
+            <span class="survey-list__selected">{{ selectedCategory() }}</span>
+            }
             @if (isDropdownOpen()) {
             <ul class="survey-list__dropdown-menu">
                 <li>

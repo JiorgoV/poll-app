@@ -77,3 +77,10 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
 }
+
+.survey-list__selected {
+  display: block;
+  padding: 0 6px 0 10px;
+  font-size: 14px;
+  color: var(--color-orange);
+}
