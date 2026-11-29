@@ -1,0 +1,6 @@
+<div class="dialog-overlay" (click)="dialogService.closeCreate()">
+    <section class="dialog" (click)="$event.stopPropagation()">
+        <h2 class="dialog__title">Create new survey</h2>
+        <button type="button" class="dialog__cancel" (click)="dialogService.closeCreate()">Cancel ✕</button>
+    </section>
+</div>
