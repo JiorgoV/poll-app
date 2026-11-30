@@ -30,7 +30,36 @@
                 Describing text <span class="dialog__optional">(optional)</span>
                 <textarea class="dialog__input dialog__textarea" formControlName="description"></textarea>
             </label>
+
+            <div class="dialog__questions" formArrayName="questions">
+                @for (question of surveyForm.controls.questions.controls; track question; let qIndex = $index) {
+                <fieldset class="dialog__question" [formGroupName]="qIndex">
+                    <label class="dialog__label">
+                        {{ qIndex + 1 }}. Question <span class="dialog__required">*</span>
+                        <input class="dialog__input" type="text" formControlName="text">
+                    </label>
+
+                    <label class="dialog__checkbox">
+                        <input type="checkbox" formControlName="allowMultiple">
+                        Allow multiple answers.
+                    </label>
+
+                    <div class="dialog__answers" formArrayName="answers">
+                        @for (answer of getAnswers(qIndex).controls; track answer; let aIndex = $index) {
+                        <label class="dialog__answer">
+                            {{ letters[aIndex] }}.
+                            <input class="dialog__input" type="text" [formControlName]="aIndex">
+                        </label>
+                        }
+                    </div>
+
+                    <button type="button" class="dialog__add-btn" (click)="addAnswer(qIndex)">Add answer ⊕</button>
+                </fieldset>
+                }
+            </div>
+
+            <button type="button" class="dialog__add-btn" (click)="addQuestion()">Add next question ⊕</button>
         </form>
-        <pre>{{ surveyForm.value | json }}</pre>
+
     </section>
 </div>
