@@ -72,6 +72,41 @@ export class CreateSurveyDialog {
     if (answers.length < 6) {
       answers.push(this.createAnswer());
     }
-
   }
+
+  /**
+  * Removes a question. The first question is only cleared, never removed.
+  * @param {number} questionIndex - The index of the question.
+  */
+  removeQuestion(questionIndex: number): void {
+    const questions = this.surveyForm.controls.questions;
+    if (questionIndex === 0) {
+      questions.at(0).reset();
+    } else {
+      questions.removeAt(questionIndex);
+    }
+  }
+
+  /**
+  * Removes an answer. If only two answers are left, the answer is only cleared.
+  * @param {number} questionIndex - The index of the question.
+  * @param {number} answerIndex - The index of the answer.
+  */
+  removeAnswer(questionIndex: number, answerIndex: number): void {
+    const answers = this.getAnswers(questionIndex);
+    if (answers.length > 2) {
+      answers.removeAt(answerIndex);
+    } else {
+      answers.at(answerIndex).reset();
+    }
+  }
+
+  /**
+  * Clears a single survey field.
+  * @param {'title' | 'description' | 'endDate'} field - The name of the field to clear.
+  */
+  clearField(field: 'title' | 'description' | 'endDate'): void {
+    this.surveyForm.controls[field].reset();
+  }
+
 }
