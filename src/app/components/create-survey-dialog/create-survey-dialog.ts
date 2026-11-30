@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { DialogService } from '../../services/dialog';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { CATEGORIES } from '../../models/survey.model';
 import { JsonPipe } from '@angular/common';
 
@@ -107,6 +107,26 @@ export class CreateSurveyDialog {
   */
   clearField(field: 'title' | 'description' | 'endDate'): void {
     this.surveyForm.controls[field].reset();
+  }
+
+  /**
+  * Checks if an error message should be shown for a form field.
+  * @param {AbstractControl} control - The form field to check.
+  * @returns {boolean} True if the field is invalid and was already touched.
+  */
+  showError(control: AbstractControl): boolean {
+    return control.invalid && control.touched;
+  }
+
+  /**
+  * Validates the form and publishes the survey if all required fields are filled.
+  */
+  publish(): void {
+    if (this.surveyForm.invalid) {
+      this.surveyForm.markAllAsTouched();
+      return;
+    }
+    console.log(this.surveyForm.getRawValue());
   }
 
 }

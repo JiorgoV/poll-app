@@ -3,7 +3,7 @@
         <h2 class="dialog__title">Create new survey</h2>
         <button type="button" class="dialog__cancel" (click)="dialogService.closeCreate()">Cancel ✕</button>
 
-        <form class="dialog__form" [formGroup]="surveyForm">
+        <form class="dialog__form" [formGroup]="surveyForm" (ngSubmit)="publish()">
             <div class="dialog__column">
                 <div class="dialog__field">
                     <label class="dialog__label" for="title">Survey name <span class="dialog__required">*</span></label>
@@ -14,6 +14,9 @@
                             <img src="/img/icons/delete.svg" alt="">
                         </button>
                     </div>
+                    @if (showError(surveyForm.controls.title)) {
+                    <span class="dialog__error">Please enter a survey name.</span>
+                    }
                 </div>
 
                 <div class="dialog__field">
@@ -37,6 +40,9 @@
                         <option [value]="category">{{ category }}</option>
                         }
                     </select>
+                    @if (showError(surveyForm.controls.category)) {
+                    <span class="dialog__error">Please choose a category.</span>
+                    }
                 </div>
             </div>
 
@@ -67,6 +73,9 @@
                                 <img src="/img/icons/delete.svg" alt="">
                             </button>
                         </div>
+                        @if (showError(question.controls.text)) {
+                        <span class="dialog__error">Please enter a question.</span>
+                        }
                     </div>
 
                     <label class="dialog__checkbox">
@@ -87,6 +96,9 @@
                                 <img src="/img/icons/delete.svg" alt="">
                             </button>
                         </div>
+                        @if (showError(answer)) {
+                        <span class="dialog__error">Please enter an answer.</span>
+                        }
                         }
                     </div>
 
@@ -96,6 +108,7 @@
             </div>
 
             <button type="button" class="dialog__add-btn" (click)="addQuestion()">Add next question ⊕</button>
+            <button type="submit" class="dialog__publish">Publish</button>
         </form>
     </section>
 </div>
