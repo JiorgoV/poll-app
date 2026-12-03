@@ -4,6 +4,8 @@ import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@
 import { CATEGORIES } from '../../models/survey.model';
 import { JsonPipe } from '@angular/common';
 import { SurveyService } from '../../services/survey';
+import { ToastService } from '../../services/toast';
+
 
 
 @Component({
@@ -15,6 +17,7 @@ import { SurveyService } from '../../services/survey';
 export class CreateSurveyDialog {
   dialogService = inject(DialogService);
   surveyService = inject(SurveyService);
+  toastService = inject(ToastService)
   private fb = inject(FormBuilder);
 
   categories = CATEGORIES;
@@ -131,6 +134,10 @@ export class CreateSurveyDialog {
     const surveyId = await this.surveyService.createSurvey(this.surveyForm.getRawValue());
     if (surveyId) {
       this.dialogService.closeCreate();
+    }
+    if (surveyId) {
+      this.dialogService.closeCreate();
+      this.toastService.show('Your survey is now published');
     }
   }
 
