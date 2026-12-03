@@ -5,6 +5,7 @@ import { CATEGORIES } from '../../models/survey.model';
 import { JsonPipe } from '@angular/common';
 import { SurveyService } from '../../services/survey';
 import { ToastService } from '../../services/toast';
+import { Router } from '@angular/router';
 
 
 
@@ -19,6 +20,7 @@ export class CreateSurveyDialog {
   surveyService = inject(SurveyService);
   toastService = inject(ToastService)
   private fb = inject(FormBuilder);
+  private router = inject(Router);
 
   categories = CATEGORIES;
 
@@ -138,6 +140,11 @@ export class CreateSurveyDialog {
     if (surveyId) {
       this.dialogService.closeCreate();
       this.toastService.show('Your survey is now published');
+    }
+    if (surveyId) {
+      this.dialogService.closeCreate();
+      this.toastService.show('Your survey is now published');
+      this.router.navigate(['/survey', surveyId]);
     }
   }
 
