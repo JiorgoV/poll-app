@@ -28,3 +28,17 @@ export const CATEGORIES = [
     'Lifestyle & Preferences',
     'Technology & Innovation',
 ];
+
+export interface NewSurvey {
+    title: string;
+    description: string;
+    category: string;
+    endDate: string;
+    questions: NewQuestion[];
+}
+
+export interface NewQuestion {
+    text: string;
+    allowMultiple: boolean;
+    answers: string[];
+}

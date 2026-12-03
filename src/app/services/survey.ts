@@ -1,7 +1,8 @@
 import { Service, signal, computed } from '@angular/core';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
-import { Survey } from '../models/survey.model';
+import { Survey, NewQuestion, NewSurvey, } from '../models/survey.model';
+
 
 @Service()
 export class SurveyService {
@@ -53,6 +54,65 @@ export class SurveyService {
         const msPerDay = 1000 * 60 * 60 * 24;
         const diff = new Date(endDate).getTime() - new Date().getTime();
         return Math.ceil(diff / msPerDay);
+    }
+
+    /**
+ * Saves a new survey with all its questions and answers and reloads the list.
+ * @param {NewSurvey} newSurvey - The survey data from the form.
+ * @returns {Promise<number | null>} The id of the new survey, or null if saving failed.
+ */
+    async createSurvey(newSurvey: NewSurvey): Promise<number | null> {
+        const surveyId = await this.insertSurvey(newSurvey);
+        if (!surveyId) {
+            return null;
+        }
+        for (const question of newSurvey.questions) {
+            await this.insertQuestion(surveyId, question);
+        }
+        await this.loadSurveys();
+        return surveyId;
+    }
+
+    /**
+     * Inserts the survey itself into the surveys table.
+     * @param {NewSurvey} newSurvey - The survey data from the form.
+     * @returns {Promise<number | null>} The id of the new survey, or null on error.
+     */
+    private async insertSurvey(newSurvey: NewSurvey): Promise<number | null> {
+        const { data, error } = await this.supabase
+            .from('surveys')
+            .insert({
+                title: newSurvey.title,
+                description: newSurvey.description || null,
+                category: newSurvey.category,
+                end_date: newSurvey.endDate ? `${newSurvey.endDate}T23:59:59` : null,
+            })
+            .select('id')
+            .single();
+        if (error) {
+            console.error('Error saving survey:', error.message);
+            return null;
+        }
+        return data.id;
+    }
+
+    /**
+     * Inserts one question and all its answers.
+     * @param {number} surveyId - The id of the survey the question belongs to.
+     * @param {NewQuestion} question - The question data from the form.
+     */
+    private async insertQuestion(surveyId: number, question: NewQuestion): Promise<void> {
+        const { data, error } = await this.supabase
+            .from('questions')
+            .insert({ survey_id: surveyId, text: question.text, allow_multiple: question.allowMultiple })
+            .select('id')
+            .single();
+        if (error) {
+            console.error('Error saving question:', error.message);
+            return;
+        }
+        const answers = question.answers.map((text) => ({ question_id: data.id, text }));
+        await this.supabase.from('answers').insert(answers);
     }
 
     constructor() {

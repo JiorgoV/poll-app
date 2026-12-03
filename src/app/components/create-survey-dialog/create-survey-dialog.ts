@@ -3,6 +3,8 @@ import { DialogService } from '../../services/dialog';
 import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { CATEGORIES } from '../../models/survey.model';
 import { JsonPipe } from '@angular/common';
+import { SurveyService } from '../../services/survey';
+
 
 @Component({
   imports: [ReactiveFormsModule, JsonPipe],
@@ -12,11 +14,12 @@ import { JsonPipe } from '@angular/common';
 })
 export class CreateSurveyDialog {
   dialogService = inject(DialogService);
+  surveyService = inject(SurveyService);
   private fb = inject(FormBuilder);
 
   categories = CATEGORIES;
 
-  letters = 'ABCDEF'
+  letters = 'ABCDEF';
 
   surveyForm = this.fb.nonNullable.group({
     title: ['', Validators.required],
@@ -30,12 +33,11 @@ export class CreateSurveyDialog {
   * Creates a new question group with two empty answers.
   * @returns The form group for one question.
   */
-
   createQuestion() {
     return this.fb.nonNullable.group({
       text: ['', Validators.required],
       allowMultiple: [false],
-      answers: this.fb.array([this.createAnswer(), this.createAnswer()],)
+      answers: this.fb.array([this.createAnswer(), this.createAnswer()])
     });
   }
 
@@ -119,14 +121,17 @@ export class CreateSurveyDialog {
   }
 
   /**
-  * Validates the form and publishes the survey if all required fields are filled.
+  * Validates the form and saves the survey if all required fields are filled.
   */
-  publish(): void {
+  async publish(): Promise<void> {
     if (this.surveyForm.invalid) {
       this.surveyForm.markAllAsTouched();
       return;
     }
-    console.log(this.surveyForm.getRawValue());
+    const surveyId = await this.surveyService.createSurvey(this.surveyForm.getRawValue());
+    if (surveyId) {
+      this.dialogService.closeCreate();
+    }
   }
 
 }
