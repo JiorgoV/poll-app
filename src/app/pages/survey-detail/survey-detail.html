@@ -1,1 +1,13 @@
-<p>Survey {{ surveyId }}</p>
+@if (survey(); as survey) {
+<h1>{{ survey.title }}</h1>
+@for (question of survey.questions; track question.id) {
+<h2>{{ question.text }}</h2>
+<ul>
+    @for (answer of question.answers; track answer.id) {
+    <li>{{ answer.text }} ({{ answer.votes }})</li>
+    }
+</ul>
+}
+} @else {
+<p>Loading…</p>
+}

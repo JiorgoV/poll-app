@@ -115,6 +115,26 @@ export class SurveyService {
         await this.supabase.from('answers').insert(answers);
     }
 
+    /**
+    * Loads one survey including its questions and answers.
+    * @param {number} id - The id of the survey.
+    * @returns {Promise<Survey | null>} The survey, or null if it was not found.
+    */
+    async loadSurveyById(id: number): Promise<Survey | null> {
+        const { data, error } = await this.supabase
+            .from('surveys')
+            .select(`id, title, description, category, endDate:end_date,
+      questions(id, text, allowMultiple:allow_multiple, answers(id, text, votes))`)
+            .eq('id', id)
+            .order('id', { referencedTable: 'questions' }).order('id', { referencedTable: 'questions.answers' })
+            .single();
+        if (error) {
+            console.error('Error loading survey:', error.message);
+            return null;
+        }
+        return data;
+    }
+
     constructor() {
 
     }

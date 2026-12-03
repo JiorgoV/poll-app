@@ -4,18 +4,18 @@ export interface Survey {
     description?: string;
     category: string;
     endDate?: string;
+    questions?: Question[];
 }
 
 export interface Question {
     id: number;
-    surveyId: number;
     text: string;
     allowMultiple: boolean;
+    answers: Answer[];
 }
 
 export interface Answer {
     id: number;
-    questionId: number;
     text: string;
     votes: number;
 }
