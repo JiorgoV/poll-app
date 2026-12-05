@@ -1,113 +1,124 @@
 <div class="dialog-overlay" (click)="dialogService.closeCreate()">
     <section class="dialog" (click)="$event.stopPropagation()">
-        <h2 class="dialog__title">Create new survey</h2>
-        <button type="button" class="dialog__cancel" (click)="dialogService.closeCreate()">Cancel ✕</button>
+        <div class="dialog__header">
+            <div>
+                <span class="dialog__badge">Draft</span>
+                <h2 class="dialog__title">Create new survey</h2>
+            </div>
+            <button type="button" class="dialog__cancel" (click)="dialogService.closeCreate()">Cancel ✕</button>
+        </div>
 
         <form class="dialog__form" [formGroup]="surveyForm" (ngSubmit)="publish()">
-            <div class="dialog__column">
-                <div class="dialog__field">
-                    <label class="dialog__label" for="title">Survey name <span class="dialog__required">*</span></label>
-                    <div class="dialog__row">
-                        <input class="dialog__input" id="title" type="text" formControlName="title">
-                        <button type="button" class="dialog__delete-btn" (click)="clearField('title')"
-                            aria-label="Clear survey name">
-                            <img src="/img/icons/delete.svg" alt="">
-                        </button>
+            <div class="dialog__panel">
+                <div class="dialog__top">
+                    <div class="dialog__column">
+                        <div class="dialog__field">
+                            <label class="dialog__label" for="title">Survey name <span
+                                    class="dialog__required">*</span></label>
+                            <div class="dialog__row">
+                                <input class="dialog__input" id="title" type="text" formControlName="title">
+                                <button type="button" class="dialog__delete-btn" (click)="clearField('title')"
+                                    aria-label="Clear survey name">
+                                    <img src="/img/icons/delete.svg" alt="">
+                                </button>
+                            </div>
+                            @if (showError(surveyForm.controls.title)) {
+                            <span class="dialog__error">Please enter a survey name.</span>
+                            }
+                        </div>
+
+                        <div class="dialog__field">
+                            <label class="dialog__label" for="end-date">Set end date <span
+                                    class="dialog__optional">(optional)</span></label>
+                            <div class="dialog__row">
+                                <input class="dialog__input" id="end-date" type="date" formControlName="endDate">
+                                <button type="button" class="dialog__delete-btn" (click)="clearField('endDate')"
+                                    aria-label="Clear end date">
+                                    <img src="/img/icons/delete.svg" alt="">
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="dialog__field">
+                            <label class="dialog__label" for="category">Choose category <span
+                                    class="dialog__required">*</span></label>
+                            <select class="dialog__select" id="category" formControlName="category">
+                                <option class="dialog__option" value="" disabled>Choose category</option> ← Zeile 47
+                                @for (category of categories; track category) {
+                                <option class="dialog__option" [value]="category">{{ category }}</option> ← Zeile 49
+                                }
+                            </select>
+                            @if (showError(surveyForm.controls.category)) {
+                            <span class="dialog__error">Please choose a category.</span>
+                            }
+                        </div>
                     </div>
-                    @if (showError(surveyForm.controls.title)) {
-                    <span class="dialog__error">Please enter a survey name.</span>
-                    }
-                </div>
 
-                <div class="dialog__field">
-                    <label class="dialog__label" for="end-date">Set end date <span
-                            class="dialog__optional">(optional)</span></label>
-                    <div class="dialog__row">
-                        <input class="dialog__input" id="end-date" type="date" formControlName="endDate">
-                        <button type="button" class="dialog__delete-btn" (click)="clearField('endDate')"
-                            aria-label="Clear end date">
-                            <img src="/img/icons/delete.svg" alt="">
-                        </button>
-                    </div>
-                </div>
-
-                <div class="dialog__field">
-                    <label class="dialog__label" for="category">Choose category <span
-                            class="dialog__required">*</span></label>
-                    <select class="dialog__input" id="category" formControlName="category">
-                        <option value="" disabled>Choose category</option>
-                        @for (category of categories; track category) {
-                        <option [value]="category">{{ category }}</option>
-                        }
-                    </select>
-                    @if (showError(surveyForm.controls.category)) {
-                    <span class="dialog__error">Please choose a category.</span>
-                    }
-                </div>
-            </div>
-
-            <div class="dialog__field dialog__column">
-                <label class="dialog__label" for="description">Describing text <span
-                        class="dialog__optional">(optional)</span></label>
-                <div class="dialog__row">
-                    <textarea class="dialog__input dialog__textarea" id="description"
-                        formControlName="description"></textarea>
-                    <button type="button" class="dialog__delete-btn" (click)="clearField('description')"
-                        aria-label="Clear description">
-                        <img src="/img/icons/delete.svg" alt="">
-                    </button>
-                </div>
-            </div>
-
-            <div class="dialog__questions" formArrayName="questions">
-                @for (question of surveyForm.controls.questions.controls; track question; let qIndex = $index) {
-                <fieldset class="dialog__question" [formGroupName]="qIndex">
-                    <div class="dialog__field">
-                        <label class="dialog__label" [attr.for]="'question-' + qIndex">
-                            {{ qIndex + 1 }}. Question <span class="dialog__required">*</span>
-                        </label>
+                    <div class="dialog__field dialog__column">
+                        <label class="dialog__label" for="description">Describing text <span
+                                class="dialog__optional">(optional)</span></label>
                         <div class="dialog__row">
-                            <input class="dialog__input" [id]="'question-' + qIndex" type="text" formControlName="text">
-                            <button type="button" class="dialog__delete-btn" (click)="removeQuestion(qIndex)"
-                                aria-label="Remove question">
+                            <textarea class="dialog__input dialog__textarea" id="description"
+                                formControlName="description"></textarea>
+                            <button type="button" class="dialog__delete-btn" (click)="clearField('description')"
+                                aria-label="Clear description">
                                 <img src="/img/icons/delete.svg" alt="">
                             </button>
                         </div>
-                        @if (showError(question.controls.text)) {
-                        <span class="dialog__error">Please enter a question.</span>
-                        }
                     </div>
+                </div>
 
-                    <label class="dialog__checkbox">
-                        <input type="checkbox" formControlName="allowMultiple">
-                        Allow multiple answers.
-                    </label>
-
-                    <div class="dialog__answers" formArrayName="answers">
-                        @for (answer of getAnswers(qIndex).controls; track answer; let aIndex = $index) {
-                        <div class="dialog__row">
-                            <label class="dialog__answer-letter" [attr.for]="'answer-' + qIndex + '-' + aIndex">
-                                {{ letters[aIndex] }}.
+                <div class="dialog__questions" formArrayName="questions">
+                    @for (question of surveyForm.controls.questions.controls; track question; let qIndex = $index) {
+                    <fieldset class="dialog__question" [formGroupName]="qIndex">
+                        <div class="dialog__field">
+                            <label class="dialog__label" [attr.for]="'question-' + qIndex">
+                                {{ qIndex + 1 }}. Question <span class="dialog__required">*</span>
                             </label>
-                            <input class="dialog__input" [id]="'answer-' + qIndex + '-' + aIndex" type="text"
-                                [formControlName]="aIndex">
-                            <button type="button" class="dialog__delete-btn" (click)="removeAnswer(qIndex, aIndex)"
-                                aria-label="Remove answer">
-                                <img src="/img/icons/delete.svg" alt="">
-                            </button>
+                            <div class="dialog__row dialog__row--top">
+                                <input class="dialog__input" [id]="'question-' + qIndex" type="text"
+                                    formControlName="text">
+                                <button type="button" class="dialog__delete-btn" (click)="removeQuestion(qIndex)"
+                                    aria-label="Remove question">
+                                    <img src="/img/icons/delete.svg" alt="">
+                                </button>
+                            </div>
+                            @if (showError(question.controls.text)) {
+                            <span class="dialog__error">Please enter a question.</span>
+                            }
                         </div>
-                        @if (showError(answer)) {
-                        <span class="dialog__error">Please enter an answer.</span>
-                        }
-                        }
-                    </div>
 
-                    <button type="button" class="dialog__add-btn" (click)="addAnswer(qIndex)">Add answer ⊕</button>
-                </fieldset>
-                }
+                        <label class="dialog__checkbox">
+                            <input class="dialog__checkbox-input" type="checkbox" formControlName="allowMultiple">
+                            Allow multiple answers.
+                        </label>
+
+                        <div class="dialog__answers" formArrayName="answers">
+                            @for (answer of getAnswers(qIndex).controls; track answer; let aIndex = $index) {
+                            <div class="dialog__row">
+                                <label class="dialog__answer-letter" [attr.for]="'answer-' + qIndex + '-' + aIndex">
+                                    {{ letters[aIndex] }}.
+                                </label>
+                                <input class="dialog__input" [id]="'answer-' + qIndex + '-' + aIndex" type="text"
+                                    [formControlName]="aIndex">
+                                <button type="button" class="dialog__delete-btn" (click)="removeAnswer(qIndex, aIndex)"
+                                    aria-label="Remove answer">
+                                    <img src="/img/icons/delete.svg" alt="">
+                                </button>
+                            </div>
+                            @if (showError(answer)) {
+                            <span class="dialog__error">Please enter an answer.</span>
+                            }
+                            }
+                        </div>
+
+                        <button type="button" class="dialog__add-btn" (click)="addAnswer(qIndex)">Add answer ⊕</button>
+                    </fieldset>
+                    }
+                    <button type="button" class="dialog__add-btn" (click)="addQuestion()">Add next question ⊕</button>
+                </div>
+
             </div>
-
-            <button type="button" class="dialog__add-btn" (click)="addQuestion()">Add next question ⊕</button>
             <button type="submit" class="dialog__publish">Publish</button>
         </form>
     </section>
