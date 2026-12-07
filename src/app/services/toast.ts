@@ -13,4 +13,11 @@ export class ToastService {
         this.message.set(text);
         setTimeout(() => this.message.set(null), 3000);
     }
+
+    /**
+    * Hides the toast message.
+    */
+    hide(): void {
+        this.message.set(null);
+    }
 }

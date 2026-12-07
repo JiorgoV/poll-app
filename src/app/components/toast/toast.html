@@ -1,3 +1,8 @@
 @if (toastService.message()) {
-<div class="toast" role="status">{{ toastService.message() }}</div>
+<div class="toast" role="status">
+    <p class="toast__text">{{ toastService.message() }}</p>
+    <button type="button" class="toast__close" (click)="toastService.hide()" aria-label="Close notification">
+        <img src="/img/icons/close.svg" alt="">
+    </button>
+</div>
 }
