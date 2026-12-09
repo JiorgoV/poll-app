@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Survey } from '../../models/survey.model';
 import { Question } from '../../models/survey.model';
 import { Answer } from '../../models/survey.model';
@@ -12,6 +12,11 @@ import { Answer } from '../../models/survey.model';
 export class SurveyResults {
   survey = input.required<Survey>();
   letters = 'ABCDEF';
+  hasVotes = computed(() =>
+    (this.survey().questions ?? []).some((question) =>
+      question.answers.some((answer) => answer.votes > 0)
+    )
+  );
 
   /**
    * Calculates the share of votes for one answer of a question.

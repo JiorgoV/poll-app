@@ -1,6 +1,7 @@
 <section class="survey-results">
     <h2 class="survey-results__title">Survey results <span class="survey-results__live">LIVE</span></h2>
 
+    @if (hasVotes()) {
     @for (question of survey().questions; track question.id; let qIndex = $index) {
     <div class="survey-results__question">
         <h3 class="survey-results__question-title">{{ qIndex + 1 }}. {{ question.text }}</h3>
@@ -14,5 +15,9 @@
         </div>
         }
     </div>
+    }
+    } @else {
+    <p class="survey-results__info">Results will be shown here after participants complete the survey.</p>
+    <p class="survey-results__empty">There are no answers yet.</p>
     }
 </section>
