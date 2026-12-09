@@ -1,0 +1,29 @@
+<section class="survey-vote">
+    <span class="survey-vote__badge">Published</span>
+    <div class="survey-vote__meta">
+        @if (survey().endDate) {
+        <span>Ends on {{ survey().endDate | date: 'dd.MM.yyyy' }}</span>
+        }
+        <span>Category: {{ survey().category }}</span>
+    </div>
+    <h1 class="survey-vote__title">{{ survey().title }}</h1>
+    @if (survey().description) {
+    <p class="survey-vote__description">{{ survey().description }}</p>
+    }
+
+    <div class="survey-vote__questions">
+        @for (question of survey().questions; track question.id; let qIndex = $index) {
+        <div class="survey-vote__question">
+            <h2 class="survey-vote__question-title">{{ qIndex + 1 }}. {{ question.text }}</h2>
+            @if (question.allowMultiple) {
+            <span class="survey-vote__hint">More than one answer is possible.</span>
+            }
+            <ul class="survey-vote__answers">
+                @for (answer of question.answers; track answer.id; let aIndex = $index) {
+                <li class="survey-vote__answer">{{ letters[aIndex] }}. {{ answer.text }}</li>
+                }
+            </ul>
+        </div>
+        }
+    </div>
+</section>

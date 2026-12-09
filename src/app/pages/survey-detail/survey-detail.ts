@@ -2,10 +2,12 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SurveyService } from '../../services/survey';
 import { Survey } from '../../models/survey.model';
+import { SurveyVote } from '../../components/survey-vote/survey-vote';
+import { SurveyResults } from '../../components/survey-results/survey-results';
 
 @Component({
   selector: 'app-survey-detail',
-  imports: [],
+  imports: [SurveyVote, SurveyResults],
   templateUrl: './survey-detail.html',
   styleUrl: './survey-detail.scss',
 })

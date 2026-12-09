@@ -1,13 +1,8 @@
 @if (survey(); as survey) {
-<h1>{{ survey.title }}</h1>
-@for (question of survey.questions; track question.id) {
-<h2>{{ question.text }}</h2>
-<ul>
-    @for (answer of question.answers; track answer.id) {
-    <li>{{ answer.text }} ({{ answer.votes }})</li>
-    }
-</ul>
-}
+<main class="survey-detail">
+    <app-survey-vote [survey]="survey" />
+    <app-survey-results [survey]="survey" />
+</main>
 } @else {
-<p>Loading…</p>
+<p class="survey-detail__loading">Loading…</p>
 }
