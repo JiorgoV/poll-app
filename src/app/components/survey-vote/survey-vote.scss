@@ -126,3 +126,8 @@
   background-color: var(--color-orange-transparent);
   cursor: pointer;
 }
+
+.survey-vote__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
