@@ -1,0 +1,128 @@
+:host {
+  flex: 1;
+  max-width: 702px;
+}
+
+.survey-vote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  max-width: 702px;
+  padding: 40px;
+  border-top-right-radius: 160px;
+  background-color: var(--color-panel-light);
+}
+
+.survey-vote__badge {
+  align-self: flex-start;
+  padding: 3px 12px 3px 8px;
+  border-top-right-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: var(--color-orange);
+}
+
+.survey-vote__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.survey-vote__category {
+  color: var(--color-text-dark);
+}
+
+.survey-vote__title {
+  margin-top: 8px;
+  font-family: var(--font-headline);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 50px;
+  color: var(--color-orange-dark);
+}
+
+.survey-vote__description {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.survey-vote__questions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+  margin-top: 32px;
+}
+
+.survey-vote__question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.survey-vote__question-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.survey-vote__hint {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.survey-vote__answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  list-style: none;
+}
+
+.survey-vote__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.survey-vote__checkbox {
+  appearance: none;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  border: 1.5px solid var(--color-bg-dark);
+  border-radius: 3px;
+  cursor: pointer;
+
+  &:checked {
+    border-color: var(--color-orange);
+    background: var(--color-orange) url('/img/icons/check.svg') center / 10px no-repeat;
+  }
+}
+
+.survey-vote__letter {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.survey-vote__text {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.survey-vote__btn {
+  align-self: flex-end;
+  margin-top: 32px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-button);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  background-color: var(--color-orange-transparent);
+  cursor: pointer;
+}

@@ -2,9 +2,9 @@
     <span class="survey-vote__badge">Published</span>
     <div class="survey-vote__meta">
         @if (survey().endDate) {
-        <span>Ends on {{ survey().endDate | date: 'dd.MM.yyyy' }}</span>
+        <span class="survey-vote__end">Ends on {{ survey().endDate | date: 'dd.MM.yyyy' }}</span>
         }
-        <span>Category: {{ survey().category }}</span>
+        <span class="survey-vote__category">Category: {{ survey().category }}</span>
     </div>
     <h1 class="survey-vote__title">{{ survey().title }}</h1>
     @if (survey().description) {
@@ -20,10 +20,17 @@
             }
             <ul class="survey-vote__answers">
                 @for (answer of question.answers; track answer.id; let aIndex = $index) {
-                <li class="survey-vote__answer">{{ letters[aIndex] }}. {{ answer.text }}</li>
+                <li class="survey-vote__answer">
+                    <label class="survey-vote__option">
+                        <input class="survey-vote__checkbox" type="checkbox">
+                        <span class="survey-vote__letter">{{ letters[aIndex] }}.</span>
+                        <span class="survey-vote__text">{{ answer.text }}</span>
+                    </label>
+                </li>
                 }
             </ul>
         </div>
         }
     </div>
+    <button type="button" class="survey-vote__btn">Complete survey</button>
 </section>
