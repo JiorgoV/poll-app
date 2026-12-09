@@ -3,10 +3,11 @@ import { SurveyService } from '../../services/survey';
 import { Hero } from '../../components/hero/hero';
 import { EndingSoon } from '../../components/ending-soon/ending-soon';
 import { SurveyList } from '../../components/survey-list/survey-list';
+import { Header } from '../../components/header/header';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, EndingSoon, SurveyList],
+  imports: [Hero, EndingSoon, SurveyList, Header],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

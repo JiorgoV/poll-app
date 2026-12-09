@@ -1,3 +1,9 @@
 <header class="header">
-    <img class="header__logo" src="/img/logo.svg" alt="Poll App logo">
+    <a routerLink="/" aria-label="Back to home">
+        <img class="header__logo" [src]="variant() === 'light' ? '/img/logo-purple.svg' : '/img/logo-orange.svg'"
+            alt="Poll App logo">
+    </a>
+    @if (variant() === 'light') {
+    <button type="button" class="header__btn" (click)="dialogService.openCreate()">Create survey</button>
+    }
 </header>

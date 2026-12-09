@@ -1,8 +1,12 @@
-@if (survey(); as survey) {
-<main class="survey-detail">
-    <app-survey-vote [survey]="survey" />
-    <app-survey-results [survey]="survey" />
-</main>
-} @else {
-<p class="survey-detail__loading">Loading…</p>
-}
+<div class="survey-detail">
+    <app-header variant="light" />
+
+    @if (survey(); as survey) {
+    <main class="survey-detail__content">
+        <app-survey-vote [survey]="survey" />
+        <app-survey-results [survey]="survey" />
+    </main>
+    } @else {
+    <p class="survey-detail__loading">Loading…</p>
+    }
+</div>

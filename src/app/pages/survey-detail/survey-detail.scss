@@ -1,0 +1,14 @@
+.survey-detail {
+  min-height: 100vh;
+  color: var(--color-bg-dark);
+  background-color: var(--color-white);
+}
+
+.survey-detail__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 111px 80px;
+}

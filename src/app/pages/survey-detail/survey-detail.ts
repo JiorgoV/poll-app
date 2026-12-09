@@ -4,10 +4,11 @@ import { SurveyService } from '../../services/survey';
 import { Survey } from '../../models/survey.model';
 import { SurveyVote } from '../../components/survey-vote/survey-vote';
 import { SurveyResults } from '../../components/survey-results/survey-results';
+import { Header } from '../../components/header/header';
 
 @Component({
   selector: 'app-survey-detail',
-  imports: [SurveyVote, SurveyResults],
+  imports: [SurveyVote, SurveyResults, Header],
   templateUrl: './survey-detail.html',
   styleUrl: './survey-detail.scss',
 })
