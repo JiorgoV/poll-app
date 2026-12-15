@@ -1,5 +1,5 @@
 <section class="survey-vote">
-    <span class="survey-vote__badge">Published</span>
+    <span class="survey-vote__badge">{{ isClosed() ? 'Closed' : 'Published' }}</span>
     <div class="survey-vote__meta">
         @if (survey().endDate) {
         <span class="survey-vote__end">Ends on {{ survey().endDate | date: 'dd.MM.yyyy' }}</span>
@@ -23,7 +23,7 @@
                 <li class="survey-vote__answer">
                     <label class="survey-vote__option">
                         <input class="survey-vote__checkbox" type="checkbox"
-                            [checked]="isSelected(question.id, answer.id)" [disabled]="hasVoted()"
+                            [checked]="isSelected(question.id, answer.id)" [disabled]="isLocked()"
                             (change)="toggleAnswer(question, answer.id)">
                         <span class="survey-vote__letter">{{ letters[aIndex] }}.</span>
                         <span class="survey-vote__text">{{ answer.text }}</span>
@@ -34,6 +34,10 @@
         </div>
         }
     </div>
+    @if (isClosed()) {
+    <p class="survey-vote__closed">This survey has ended. Voting is no longer possible.</p>
+    } @else {
     <button type="button" class="survey-vote__btn" [disabled]="!canSubmit()" (click)="submitVote()">Complete
         survey</button>
+    }
 </section>

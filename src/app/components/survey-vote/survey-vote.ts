@@ -21,8 +21,11 @@ export class SurveyVote {
   selectedAnswers = signal<Record<number, number[]>>({});
   hasVoted = signal(false);
 
+  isClosed = computed(() => !this.surveyService.isActive(this.survey()));
+  isLocked = computed(() => this.hasVoted() || this.isClosed());
+
   canSubmit = computed(() =>
-    !this.hasVoted() &&
+    !this.isLocked() &&
     (this.survey().questions ?? []).every((question) => this.getSelected(question.id).length > 0)
   );
 

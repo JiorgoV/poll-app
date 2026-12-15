@@ -131,3 +131,14 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.survey-vote__checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.survey-vote__closed {
+  align-self: flex-end;
+  margin-top: 32px;
+  font-size: 14px;
+  font-weight: 500;
+}
