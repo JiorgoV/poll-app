@@ -23,7 +23,8 @@
                 <li class="survey-vote__answer">
                     <label class="survey-vote__option">
                         <input class="survey-vote__checkbox" type="checkbox"
-                            [checked]="isSelected(question.id, answer.id)" (change)="toggleAnswer(question, answer.id)">
+                            [checked]="isSelected(question.id, answer.id)" [disabled]="hasVoted()"
+                            (change)="toggleAnswer(question, answer.id)">
                         <span class="survey-vote__letter">{{ letters[aIndex] }}.</span>
                         <span class="survey-vote__text">{{ answer.text }}</span>
                     </label>
@@ -33,5 +34,6 @@
         </div>
         }
     </div>
-    <button type="button" class="survey-vote__btn" [disabled]="!canSubmit()">Complete survey</button>
+    <button type="button" class="survey-vote__btn" [disabled]="!canSubmit()" (click)="submitVote()">Complete
+        survey</button>
 </section>

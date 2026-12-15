@@ -18,10 +18,19 @@ export class SurveyDetail implements OnInit {
   survey = signal<Survey | null>(null);
 
   /**
-   * Reads the survey id from the URL and loads the survey.
-   */
+  * Reads the survey id from the URL and loads the survey.
+  */
   async ngOnInit(): Promise<void> {
+    await this.loadSurvey();
+  }
+
+  /**
+  * Reads the survey id from the URL and loads the survey with all questions and answers.
+  */
+  async loadSurvey(): Promise<void> {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.survey.set(await this.surveyService.loadSurveyById(id));
   }
+
+
 }

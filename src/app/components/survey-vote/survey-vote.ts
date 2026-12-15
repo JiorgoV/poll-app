@@ -1,6 +1,8 @@
-import { Component, computed, input, signal } from '@angular/core';
-import { Question, Survey } from '../../models/survey.model';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { Question, Survey } from '../../models/survey.model';
+import { SurveyService } from '../../services/survey';
+import { ToastService } from '../../services/toast';
 
 @Component({
   imports: [DatePipe],
@@ -9,38 +11,45 @@ import { DatePipe } from '@angular/common';
   templateUrl: './survey-vote.html',
 })
 export class SurveyVote {
+  private surveyService = inject(SurveyService);
+  private toastService = inject(ToastService);
+
   survey = input.required<Survey>();
+  voted = output<void>();
+
   letters = 'ABCDEF';
   selectedAnswers = signal<Record<number, number[]>>({});
+  hasVoted = signal(false);
 
   canSubmit = computed(() =>
+    !this.hasVoted() &&
     (this.survey().questions ?? []).every((question) => this.getSelected(question.id).length > 0)
   );
 
   /**
-   * Returns the ids of all selected answers of a question.
-   * @param {number} questionId - The id of the question.
-   * @returns {number[]} The selected answer ids.
-   */
+  * Returns the ids of all selected answers of a question.
+  * @param {number} questionId - The id of the question.
+  * @returns {number[]} The selected answer ids.
+  */
   getSelected(questionId: number): number[] {
     return this.selectedAnswers()[questionId] ?? [];
   }
 
   /**
-   * Checks if an answer is currently selected.
-   * @param {number} questionId - The id of the question.
-   * @param {number} answerId - The id of the answer.
-   * @returns {boolean} True if the answer is selected.
-   */
+  * Checks if an answer is currently selected.
+  * @param {number} questionId - The id of the question.
+  * @param {number} answerId - The id of the answer.
+  * @returns {boolean} True if the answer is selected.
+  */
   isSelected(questionId: number, answerId: number): boolean {
     return this.getSelected(questionId).includes(answerId);
   }
 
   /**
-   * Selects or deselects an answer, depending on whether multiple answers are allowed.
-   * @param {Question} question - The question the answer belongs to.
-   * @param {number} answerId - The id of the clicked answer.
-   */
+  * Selects or deselects an answer, depending on whether multiple answers are allowed.
+  * @param {Question} question - The question the answer belongs to.
+  * @param {number} answerId - The id of the clicked answer.
+  */
   toggleAnswer(question: Question, answerId: number): void {
     const current = this.getSelected(question.id);
     const isChosen = current.includes(answerId);
@@ -51,5 +60,18 @@ export class SurveyVote {
       updated = isChosen ? [] : [answerId];
     }
     this.selectedAnswers.update((selected) => ({ ...selected, [question.id]: updated }));
+  }
+
+  /**
+  * Saves the selected answers as votes and informs the parent page.
+  */
+  async submitVote(): Promise<void> {
+    const answerIds = Object.values(this.selectedAnswers()).flat();
+    const success = await this.surveyService.vote(answerIds);
+    if (success) {
+      this.hasVoted.set(true);
+      this.toastService.show('Thank you for your vote!');
+      this.voted.emit();
+    }
   }
 }

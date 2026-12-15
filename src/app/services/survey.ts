@@ -135,6 +135,20 @@ export class SurveyService {
         return data;
     }
 
+    /**
+    * Adds one vote to each of the given answers.
+    * @param {number[]} answerIds - The ids of the selected answers.
+    * @returns {Promise<boolean>} True if the votes were saved.
+    */
+    async vote(answerIds: number[]): Promise<boolean> {
+        const { error } = await this.supabase.rpc('increment_votes', { answer_ids: answerIds });
+        if (error) {
+            console.error('Error saving vote:', error.message);
+            return false;
+        }
+        return true;
+    }
+
     constructor() {
 
     }

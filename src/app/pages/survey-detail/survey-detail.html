@@ -3,7 +3,7 @@
 
     @if (survey(); as survey) {
     <main class="survey-detail__content">
-        <app-survey-vote [survey]="survey" />
+        <app-survey-vote [survey]="survey" (voted)="loadSurvey()" />
         <app-survey-results [survey]="survey" />
     </main>
     } @else {
