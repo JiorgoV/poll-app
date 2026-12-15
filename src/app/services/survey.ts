@@ -1,5 +1,5 @@
 import { Service, signal, computed } from '@angular/core';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, RealtimeChannel } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 import { Survey, NewQuestion, NewSurvey, } from '../models/survey.model';
 
@@ -147,6 +147,27 @@ export class SurveyService {
             return false;
         }
         return true;
+    }
+
+    /**
+    * Listens for vote changes in the answers table.
+    * @param {(answerId: number) => void} onChange - Called with the id of the changed answer.
+    * @returns {RealtimeChannel} The channel, so it can be removed later.
+    */
+    subscribeToVotes(onChange: (answerId: number) => void): RealtimeChannel {
+        return this.supabase
+            .channel('answers-votes')
+            .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'answers' },
+                (payload) => onChange(payload.new['id']))
+            .subscribe();
+    }
+
+    /**
+    * Stops listening to a realtime channel.
+    * @param {RealtimeChannel} channel - The channel to remove.
+    */
+    removeChannel(channel: RealtimeChannel): void {
+        this.supabase.removeChannel(channel);
     }
 
     constructor() {
