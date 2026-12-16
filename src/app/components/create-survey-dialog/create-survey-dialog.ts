@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DialogService } from '../../services/dialog';
 import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { CATEGORIES } from '../../models/survey.model';
@@ -24,6 +24,8 @@ export class CreateSurveyDialog {
   categories = CATEGORIES;
 
   letters = 'ABCDEF';
+
+  isSaving = signal(false);
 
   surveyForm = this.fb.nonNullable.group({
     title: ['', Validators.required],
@@ -132,18 +134,11 @@ export class CreateSurveyDialog {
       this.surveyForm.markAllAsTouched();
       return;
     }
+    this.isSaving.set(true);
     const surveyId = await this.surveyService.createSurvey(this.surveyForm.getRawValue());
+    this.isSaving.set(false);
     if (surveyId) {
       this.dialogService.closeCreate();
-    }
-    if (surveyId) {
-      this.dialogService.closeCreate();
-      this.toastService.show('Your survey is now published');
-    }
-    if (surveyId) {
-      this.dialogService.closeCreate();
-      this.toastService.show('Your survey is now published');
-      this.router.navigate(['/survey', surveyId]);
     }
   }
 

@@ -119,7 +119,9 @@
                 </div>
 
             </div>
-            <button type="submit" class="dialog__publish">Publish</button>
+            <button type="submit" class="dialog__publish" [disabled]="isSaving()">
+                {{ isSaving() ? 'Publishing…' : 'Publish' }}
+            </button>
         </form>
     </section>
 </div>
