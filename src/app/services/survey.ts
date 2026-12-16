@@ -74,19 +74,28 @@ export class SurveyService {
     }
 
     /**
-     * Inserts the survey itself into the surveys table.
-     * @param {NewSurvey} newSurvey - The survey data from the form.
-     * @returns {Promise<number | null>} The id of the new survey, or null on error.
-     */
+    * Converts the form data into a row for the surveys table.
+    * @param {NewSurvey} newSurvey - The survey data from the form.
+    * @returns The row object with database column names.
+    */
+    private toSurveyRow(newSurvey: NewSurvey) {
+        return {
+            title: newSurvey.title,
+            description: newSurvey.description || null,
+            category: newSurvey.category,
+            end_date: newSurvey.endDate ? `${newSurvey.endDate}T23:59:59` : null,
+        };
+    }
+
+    /**
+    * Inserts the survey itself into the surveys table.
+    * @param {NewSurvey} newSurvey - The survey data from the form.
+    * @returns {Promise<number | null>} The id of the new survey, or null on error.
+    */
     private async insertSurvey(newSurvey: NewSurvey): Promise<number | null> {
         const { data, error } = await this.supabase
             .from('surveys')
-            .insert({
-                title: newSurvey.title,
-                description: newSurvey.description || null,
-                category: newSurvey.category,
-                end_date: newSurvey.endDate ? `${newSurvey.endDate}T23:59:59` : null,
-            })
+            .insert(this.toSurveyRow(newSurvey))
             .select('id')
             .single();
         if (error) {

@@ -22,16 +22,16 @@ export class SurveyDetail implements OnInit, OnDestroy {
   survey = signal<Survey | null>(null);
 
   /**
-   * Loads the survey and starts listening for new votes.
-   */
+  * Loads the survey and starts listening for new votes.
+  */
   async ngOnInit(): Promise<void> {
     await this.loadSurvey();
     this.votesChannel = this.surveyService.subscribeToVotes((answerId) => this.handleVoteChange(answerId));
   }
 
   /**
-   * Stops listening for new votes when the page is left.
-   */
+  * Stops listening for new votes when the page is left.
+  */
   ngOnDestroy(): void {
     if (this.votesChannel) {
       this.surveyService.removeChannel(this.votesChannel);
@@ -39,17 +39,17 @@ export class SurveyDetail implements OnInit, OnDestroy {
   }
 
   /**
-   * Reads the survey id from the URL and loads the survey with all questions and answers.
-   */
+  * Reads the survey id from the URL and loads the survey with all questions and answers.
+  */
   async loadSurvey(): Promise<void> {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.survey.set(await this.surveyService.loadSurveyById(id));
   }
 
   /**
-   * Reloads the survey if the changed answer belongs to it.
-   * @param {number} answerId - The id of the answer that got a new vote.
-   */
+  * Reloads the survey if the changed answer belongs to it.
+  * @param {number} answerId - The id of the answer that got a new vote.
+  */
   private handleVoteChange(answerId: number): void {
     if (this.containsAnswer(answerId)) {
       this.loadSurvey();
@@ -57,10 +57,10 @@ export class SurveyDetail implements OnInit, OnDestroy {
   }
 
   /**
-   * Checks if an answer belongs to the currently shown survey.
-   * @param {number} answerId - The id of the answer.
-   * @returns {boolean} True if the answer is part of this survey.
-   */
+  * Checks if an answer belongs to the currently shown survey.
+  * @param {number} answerId - The id of the answer.
+  * @returns {boolean} True if the answer is part of this survey.
+  */
   private containsAnswer(answerId: number): boolean {
     return (this.survey()?.questions ?? []).some((question) =>
       question.answers.some((answer) => answer.id === answerId)
