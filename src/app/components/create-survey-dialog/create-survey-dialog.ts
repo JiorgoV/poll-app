@@ -2,7 +2,6 @@ import { Component, inject } from '@angular/core';
 import { DialogService } from '../../services/dialog';
 import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { CATEGORIES } from '../../models/survey.model';
-import { JsonPipe } from '@angular/common';
 import { SurveyService } from '../../services/survey';
 import { ToastService } from '../../services/toast';
 import { Router } from '@angular/router';
@@ -10,7 +9,7 @@ import { Router } from '@angular/router';
 
 
 @Component({
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule],
   selector: 'app-create-survey-dialog',
   styleUrl: './create-survey-dialog.scss',
   templateUrl: './create-survey-dialog.html',

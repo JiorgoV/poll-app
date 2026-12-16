@@ -9,7 +9,6 @@ export class ToastService {
      * @param {string} text - The message to display.
      */
     show(text: string): void {
-        console.log('toast:', text);
         this.message.set(text);
         setTimeout(() => this.message.set(null), 3000);
     }
