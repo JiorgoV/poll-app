@@ -5,7 +5,9 @@
                 <span class="dialog__badge">Draft</span>
                 <h2 class="dialog__title">Create new survey</h2>
             </div>
-            <button type="button" class="dialog__cancel" (click)="dialogService.closeCreate()">Cancel ✕</button>
+            <button type="button" class="dialog__cancel" (click)="dialogService.closeCreate()" aria-label="Cancel">
+                <span class="dialog__cancel-text">Cancel</span> ✕
+            </button>
         </div>
 
         <form class="dialog__form" [formGroup]="surveyForm" (ngSubmit)="publish()">
