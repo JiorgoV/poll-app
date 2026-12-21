@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { Survey } from '../../models/survey.model';
 import { Question } from '../../models/survey.model';
 import { Answer } from '../../models/survey.model';
@@ -27,5 +27,14 @@ export class SurveyResults {
   getPercent(question: Question, answer: Answer): number {
     const total = question.answers.reduce((sum, item) => sum + item.votes, 0);
     return total === 0 ? 0 : Math.round((answer.votes / total) * 100);
+  }
+
+  isOpen = signal(false);
+
+  /**
+   * Shows or hides the results on mobile.
+   */
+  toggleResults(): void {
+    this.isOpen.update((open: any) => !open);
   }
 }

@@ -76,3 +76,39 @@
   font-weight: 700;
   text-align: center;
 }
+
+.survey-results__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.survey-results__toggle {
+  display: none;
+}
+
+
+@media (max-width: 1024px) {
+  :host {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .survey-results__toggle {
+    display: block;
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    font-family: var(--font-text);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-bg-dark);
+    background: none;
+    cursor: pointer;
+  }
+
+  .survey-results__content--collapsed {
+    display: none;
+  }
+}

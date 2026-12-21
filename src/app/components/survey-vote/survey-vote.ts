@@ -3,9 +3,10 @@ import { DatePipe } from '@angular/common';
 import { Question, Survey } from '../../models/survey.model';
 import { SurveyService } from '../../services/survey';
 import { ToastService } from '../../services/toast';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   selector: 'app-survey-vote',
   styleUrl: './survey-vote.scss',
   templateUrl: './survey-vote.html',

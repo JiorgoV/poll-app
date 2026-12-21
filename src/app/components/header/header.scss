@@ -29,11 +29,16 @@
   .home {
     padding: 0 16px 40px;
   }
+
   .header {
     padding: 16px;
   }
 
   .header__logo {
     height: 32px;
+  }
+
+  .header__btn {
+    display: none;
   }
 }

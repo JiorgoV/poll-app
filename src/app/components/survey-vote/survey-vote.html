@@ -1,4 +1,7 @@
 <section class="survey-vote">
+    <a class="survey-vote__close" routerLink="/" aria-label="Back to all surveys">
+        <img src="/img/icons/close.svg" alt="">
+    </a>
     <span class="survey-vote__badge">{{ isClosed() ? 'Closed' : 'Published' }}</span>
     <div class="survey-vote__meta">
         @if (survey().endDate) {
