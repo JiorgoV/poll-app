@@ -36,7 +36,23 @@
   from {
     transform: translateX(120%);
   }
+
   to {
     transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .toast {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .toast__text {
+    font-size: 20px;
   }
 }
