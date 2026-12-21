@@ -3,7 +3,7 @@
 
     <div class="ending-soon__cards">
         @for (survey of surveyService.endingSoonSurveys(); track survey.id) {
-        <a class="survey-card__link" [routerLink]="['/survey', survey.id]">>
+        <a class="ending-soon__link" [routerLink]="['/survey', survey.id]">
             <article class="ending-soon__card">
                 <span class="ending-soon__category">{{ survey.category }}</span>
                 <h4 class="ending-soon__card-title">{{ survey.title }}</h4>

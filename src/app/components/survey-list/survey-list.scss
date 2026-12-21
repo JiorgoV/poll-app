@@ -84,3 +84,25 @@
   font-size: 14px;
   color: var(--color-orange);
 }
+
+@media (max-width: 768px) {
+  .survey-list__controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .survey-list__dropdown-menu {
+    right: auto;
+    left: 0;
+  }
+
+  .survey-list__dropdown-btn {
+    padding-left: 0;
+  }
+
+  .survey-list__cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

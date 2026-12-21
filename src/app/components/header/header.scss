@@ -18,3 +18,22 @@
   background-color: var(--color-peach);
   cursor: pointer;
 }
+
+@media (max-width: 1024px) {
+  .home {
+    padding: 0 40px 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home {
+    padding: 0 16px 40px;
+  }
+  .header {
+    padding: 16px;
+  }
+
+  .header__logo {
+    height: 32px;
+  }
+}
