@@ -29,30 +29,31 @@
                             }
                         </div>
 
-                        <div class="dialog__field">
-                            <label class="dialog__label" for="end-date">Set end date <span
-                                    class="dialog__optional">(optional)</span></label>
-                            <div class="dialog__row">
-                                <input class="dialog__input" id="end-date" type="date" formControlName="endDate">
-                                <button type="button" class="dialog__delete-btn" (click)="clearField('endDate')"
-                                    aria-label="Clear end date">
-                                    <img src="/img/icons/delete.svg" alt="">
-                                </button>
+                        <div class="dialog__pair">
+                            <div class="dialog__field dialog__field--grow">
+                                <label class="dialog__label" for="end-date">Set end date <span
+                                        class="dialog__optional">(optional)</span></label>
+                                <div class="dialog__row">
+                                    <input class="dialog__input" id="end-date" type="date" formControlName="endDate">
+                                    <button type="button" class="dialog__delete-btn" (click)="clearField('endDate')"
+                                        aria-label="Clear end date">
+                                        <img src="/img/icons/delete.svg" alt="">
+                                    </button>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dialog__field">
-                            <label class="dialog__label" for="category">Choose category <span
-                                    class="dialog__required">*</span></label>
-                            <select class="dialog__select" id="category" formControlName="category">
-                                <option class="dialog__option" value="" disabled>Choose category</option> ← Zeile 47
-                                @for (category of categories; track category) {
-                                <option class="dialog__option" [value]="category">{{ category }}</option> ← Zeile 49
+                            <div class="dialog__field dialog__field--category">
+                                <select class="dialog__select" id="category" formControlName="category"
+                                    aria-label="Choose category">
+                                    <option class="dialog__option" value="" disabled>Choose category *</option>
+                                    @for (category of categories; track category) {
+                                    <option class="dialog__option" [value]="category">{{ category }}</option>
+                                    }
+                                </select>
+                                @if (showError(surveyForm.controls.category)) {
+                                <span class="dialog__error">Please choose a category.</span>
                                 }
-                            </select>
-                            @if (showError(surveyForm.controls.category)) {
-                            <span class="dialog__error">Please choose a category.</span>
-                            }
+                            </div>
                         </div>
                     </div>
 
@@ -117,7 +118,8 @@
                         <button type="button" class="dialog__add-btn" (click)="addAnswer(qIndex)">Add answer ⊕</button>
                     </fieldset>
                     }
-                    <button type="button" class="dialog__add-btn" (click)="addQuestion()">Add next question ⊕</button>
+                    <button type="button" class="dialog__add-btn dialog__add-btn--question" (click)="addQuestion()">Add
+                        next question ⊕</button>
                 </div>
 
             </div>

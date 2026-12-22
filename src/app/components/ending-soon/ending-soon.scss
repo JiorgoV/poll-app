@@ -50,6 +50,19 @@
   text-decoration: none;
 }
 
+@media (max-width: 1024px) {
+  .ending-soon__cards {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ending-soon__card {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
 @media (max-width: 768px) {
   .ending-soon__title {
     font-size: 20px;
@@ -58,21 +71,16 @@
   .ending-soon__cards {
     gap: 16px;
     padding-top: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
   }
 
   .ending-soon__card {
-    flex-shrink: 0;
     width: 230px;
     height: 230px;
     padding: 24px 16px;
     border-top-right-radius: 60px;
-    scroll-snap-align: start;
   }
 
   .ending-soon__card-title {
-    font-size: 18px;
+    font-size: 20px;
   }
 }

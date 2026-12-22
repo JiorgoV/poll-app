@@ -6,12 +6,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
 }
 
 .survey-list__tabs {
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .survey-list__tab {
@@ -90,6 +90,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+    margin-bottom: 24px;
   }
 
   .survey-list__dropdown-menu {

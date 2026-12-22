@@ -38,7 +38,7 @@
 }
 
 .dialog__title {
-  margin-top: 8px;
+  margin-top: 3px;
   font-family: var(--font-headline);
   font-size: 56px;
   font-weight: 400;
@@ -61,7 +61,7 @@
 .dialog__form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 48px;
 }
 
 .dialog__panel {
@@ -76,7 +76,7 @@
 .dialog__top,
 .dialog__questions {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 64px;
   align-items: start;
 }
@@ -122,6 +122,7 @@
 
 .dialog__input {
   flex: 1;
+  min-width: 0;
   padding: 7px 13px;
   border: none;
   border-radius: 5px 20px 5px 5px;
@@ -142,6 +143,7 @@
 }
 
 .dialog__select {
+  max-width: 100%;
   width: 206px;
   padding: 4px 6px 4px 10px;
   border: none;
@@ -211,6 +213,7 @@
   border-radius: 10px;
   text-decoration: none;
   background-color: var(--color-orange-transparent);
+  background-color: var(--color-brown-add-btn);
 }
 
 .dialog__publish {
@@ -234,6 +237,29 @@
 .dialog__error {
   font-size: 12px;
   color: #ff6b6b;
+}
+
+.dialog__pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dialog__field--grow {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .dialog {
+    padding: 40px 32px;
+  }
+
+  .dialog__top,
+  .dialog__questions {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -303,5 +329,14 @@
 
   .dialog__publish {
     align-self: center;
+  }
+
+  .dialog__pair {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dialog__field--category {
+    order: -1;
   }
 }
