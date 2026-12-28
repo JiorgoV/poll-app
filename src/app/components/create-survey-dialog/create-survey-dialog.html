@@ -1,4 +1,5 @@
 <div class="dialog-overlay" (click)="dialogService.closeCreate()">
+    <img class="dialog-overlay__logo" src="/img/logo-purple.svg" alt="Poll App logo">
     <section class="dialog" (click)="$event.stopPropagation()">
         <div class="dialog__header">
             <div>
@@ -115,16 +116,22 @@
                             }
                         </div>
 
-                        <button type="button" class="dialog__add-btn" (click)="addAnswer(qIndex)">Add answer ⊕</button>
+                        <button type="button" class="dialog__add-btn" (click)="addAnswer(qIndex)">
+                            Add answer
+                            <img class="dialog__add-icon" src="/img/icons/add-circle.svg" alt="">
+                        </button>
                     </fieldset>
                     }
-                    <button type="button" class="dialog__add-btn dialog__add-btn--question" (click)="addQuestion()">Add
-                        next question ⊕</button>
+                    <button type="button" class="dialog__add-btn dialog__add-btn--question" (click)="addQuestion()">
+                        Add next question
+                        <img class="dialog__add-icon" src="/img/icons/add-circle.svg" alt="">
+                    </button>
                 </div>
 
             </div>
             <button type="submit" class="dialog__publish" [disabled]="isSaving()">
                 {{ isSaving() ? 'Publishing…' : 'Publish' }}
+                <img class="dialog__publish-icon" src="/img/icons/check-dark.svg" alt="">
             </button>
         </form>
     </section>

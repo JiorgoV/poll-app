@@ -40,7 +40,10 @@
     @if (isClosed()) {
     <p class="survey-vote__closed">This survey has ended. Voting is no longer possible.</p>
     } @else {
-    <button type="button" class="survey-vote__btn" [disabled]="!canSubmit()" (click)="submitVote()">Complete
-        survey</button>
+    <button type="button" class="survey-vote__btn" aria-label="Complete survey" [disabled]="!canSubmit()"
+        (click)="submitVote()">
+        Complete<span class="survey-vote__btn-text"> survey</span>
+        <img class="survey-vote__btn-icon" src="/img/icons/check-dark.svg" alt="">
+    </button>
     }
 </section>
