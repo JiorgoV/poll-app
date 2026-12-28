@@ -24,8 +24,8 @@ export class SurveyDetail implements OnInit, OnDestroy {
   /**
   * Loads the survey and starts listening for new votes.
   */
-  async ngOnInit(): Promise<void> {
-    await this.loadSurvey();
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(() => this.loadSurvey());
     this.votesChannel = this.surveyService.subscribeToVotes((answerId) => this.handleVoteChange(answerId));
   }
 

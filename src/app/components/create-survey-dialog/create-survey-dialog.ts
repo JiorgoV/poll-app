@@ -139,6 +139,8 @@ export class CreateSurveyDialog {
     this.isSaving.set(false);
     if (surveyId) {
       this.dialogService.closeCreate();
+      this.toastService.show('Your survey is now published');
+      this.router.navigate(['/survey', surveyId]);
     }
   }
 

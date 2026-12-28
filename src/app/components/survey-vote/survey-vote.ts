@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Question, Survey } from '../../models/survey.model';
 import { SurveyService } from '../../services/survey';
@@ -19,8 +19,14 @@ export class SurveyVote {
   voted = output<void>();
 
   letters = 'ABCDEF';
-  selectedAnswers = signal<Record<number, number[]>>({});
-  hasVoted = signal(false);
+  selectedAnswers = linkedSignal<number, Record<number, number[]>>({
+    source: () => this.survey().id,
+    computation: () => ({}),
+  });
+  hasVoted = linkedSignal({
+    source: () => this.survey().id,
+    computation: () => false,
+  });
 
   isClosed = computed(() => !this.surveyService.isActive(this.survey()));
   isLocked = computed(() => this.hasVoted() || this.isClosed());
