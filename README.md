@@ -2,7 +2,7 @@
 
 A survey app built with Angular and Supabase. Users can create surveys, vote on them and watch the results update live.
 
-**Live demo:** [Link folgt nach dem Deployment]
+**Live demo:** https://georgios-vavitsas.developerakademie.net/poll-app/
 
 ## Features
 
