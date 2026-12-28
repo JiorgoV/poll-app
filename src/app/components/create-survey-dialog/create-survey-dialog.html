@@ -1,5 +1,5 @@
 <div class="dialog-overlay" (click)="dialogService.closeCreate()">
-    <img class="dialog-overlay__logo" src="/img/logo-purple.svg" alt="Poll App logo">
+    <img class="dialog-overlay__logo" src="img/logo-purple.svg" alt="Poll App logo">
     <section class="dialog" (click)="$event.stopPropagation()">
         <div class="dialog__header">
             <div>
@@ -22,7 +22,7 @@
                                 <input class="dialog__input" id="title" type="text" formControlName="title">
                                 <button type="button" class="dialog__delete-btn" (click)="clearField('title')"
                                     aria-label="Clear survey name">
-                                    <img src="/img/icons/delete.svg" alt="">
+                                    <img src="img/icons/delete.svg" alt="">
                                 </button>
                             </div>
                             @if (showError(surveyForm.controls.title)) {
@@ -38,7 +38,7 @@
                                     <input class="dialog__input" id="end-date" type="date" formControlName="endDate">
                                     <button type="button" class="dialog__delete-btn" (click)="clearField('endDate')"
                                         aria-label="Clear end date">
-                                        <img src="/img/icons/delete.svg" alt="">
+                                        <img src="img/icons/delete.svg" alt="">
                                     </button>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                                 formControlName="description"></textarea>
                             <button type="button" class="dialog__delete-btn" (click)="clearField('description')"
                                 aria-label="Clear description">
-                                <img src="/img/icons/delete.svg" alt="">
+                                <img src="img/icons/delete.svg" alt="">
                             </button>
                         </div>
                     </div>
@@ -84,7 +84,7 @@
                                     formControlName="text">
                                 <button type="button" class="dialog__delete-btn" (click)="removeQuestion(qIndex)"
                                     aria-label="Remove question">
-                                    <img src="/img/icons/delete.svg" alt="">
+                                    <img src="img/icons/delete.svg" alt="">
                                 </button>
                             </div>
                             @if (showError(question.controls.text)) {
@@ -107,7 +107,7 @@
                                     [formControlName]="aIndex">
                                 <button type="button" class="dialog__delete-btn" (click)="removeAnswer(qIndex, aIndex)"
                                     aria-label="Remove answer">
-                                    <img src="/img/icons/delete.svg" alt="">
+                                    <img src="img/icons/delete.svg" alt="">
                                 </button>
                             </div>
                             @if (showError(answer)) {
@@ -118,20 +118,20 @@
 
                         <button type="button" class="dialog__add-btn" (click)="addAnswer(qIndex)">
                             Add answer
-                            <img class="dialog__add-icon" src="/img/icons/add-circle.svg" alt="">
+                            <img class="dialog__add-icon" src="img/icons/add-circle.svg" alt="">
                         </button>
                     </fieldset>
                     }
                     <button type="button" class="dialog__add-btn dialog__add-btn--question" (click)="addQuestion()">
                         Add next question
-                        <img class="dialog__add-icon" src="/img/icons/add-circle.svg" alt="">
+                        <img class="dialog__add-icon" src="img/icons/add-circle.svg" alt="">
                     </button>
                 </div>
 
             </div>
             <button type="submit" class="dialog__publish" [disabled]="isSaving()">
                 {{ isSaving() ? 'Publishing…' : 'Publish' }}
-                <img class="dialog__publish-icon" src="/img/icons/check-dark.svg" alt="">
+                <img class="dialog__publish-icon" src="img/icons/check-dark.svg" alt="">
             </button>
         </form>
     </section>

@@ -1,59 +1,51 @@
-# PollApp
+# Poll App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+A survey app built with Angular and Supabase. Users can create surveys, vote on them and watch the results update live.
 
-## Development server
+**Live demo:** [Link folgt nach dem Deployment]
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- **Ending soon:** Surveys that end soon are shown on top, sorted by end date
+- **Survey list:** Switch between active and past surveys and filter both by category
+- **Create surveys:** Dialog with required and optional fields, dynamic questions (with single or multiple choice) and up to six answers per question, including validation
+- **Vote:** Select answers and submit your vote
+- **Live results:** Results update in real time for all visitors via Supabase Realtime
+- **Closed surveys:** Past surveys can be viewed, but voting is disabled
+- **Responsive:** Optimized for desktop, tablet and mobile (down to 320px)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Extras
 
-## Code scaffolding
+- Votes are counted by a Postgres function (`increment_votes`) – no update rights for visitors and no lost votes when people vote at the same time
+- Protection against double submissions when publishing a survey
+- Confirmation toast after publishing and voting
+- Hover animation on the hero visual (desktop only)
+- Collapsible results on mobile
+- Keyboard and screen reader friendly (labels, `aria-label`, `aria-expanded`, buttons instead of clickable divs)
+- The toast position is not defined in Figma, so I placed it at the top right (desktop) and full width at the top (mobile)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Tech Stack
 
-```bash
-ng generate component component-name
-```
+- Angular [deine Version, steht in package.json]
+- TypeScript
+- SCSS (BEM naming)
+- Supabase (Postgres database, Realtime)
+- Reactive Forms
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Getting Started
 
-```bash
-ng generate --help
-```
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Add your Supabase URL and publishable key in `src/environments/environment.ts`
+4. Start the development server:
+   ```bash
+   npm start
+   ```
+5. Open `http://localhost:4200`
 
-## Building
+## Author
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[Georgios Vavitsas] – [(https://github.com/JiorgoV)]

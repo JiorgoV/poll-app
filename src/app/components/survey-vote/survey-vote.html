@@ -1,6 +1,6 @@
 <section class="survey-vote">
     <a class="survey-vote__close" routerLink="/" aria-label="Back to all surveys">
-        <img src="/img/icons/close.svg" alt="">
+        <img src="img/icons/close.svg" alt="">
     </a>
     <span class="survey-vote__badge">{{ isClosed() ? 'Closed' : 'Published' }}</span>
     <div class="survey-vote__meta">
@@ -43,7 +43,7 @@
     <button type="button" class="survey-vote__btn" aria-label="Complete survey" [disabled]="!canSubmit()"
         (click)="submitVote()">
         Complete<span class="survey-vote__btn-text"> survey</span>
-        <img class="survey-vote__btn-icon" src="/img/icons/check-dark.svg" alt="">
+        <img class="survey-vote__btn-icon" src="img/icons/check-dark.svg" alt="">
     </button>
     }
 </section>
