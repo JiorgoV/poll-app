@@ -26,7 +26,7 @@ A survey app built with Angular and Supabase. Users can create surveys, vote on 
 
 ## Tech Stack
 
-- Angular [deine Version, steht in package.json]
+- Angular Version: "0.0.0"
 - TypeScript
 - SCSS (BEM naming)
 - Supabase (Postgres database, Realtime)
