@@ -25,16 +25,16 @@ export class SurveyList {
   isDropdownOpen = signal(false);
 
   /**
- * Opens or closes the category dropdown.
- */
+  * Opens or closes the category dropdown.
+  */
   toggleDropdown(): void {
     this.isDropdownOpen.update((isOpen) => !isOpen);
   }
 
   /**
-   * Sets the selected category and closes the dropdown.
-   * @param {string} category - The category to filter by, or 'All'.
-   */
+  * Sets the selected category and closes the dropdown.
+  * @param {string} category - The category to filter by, or 'All'.
+  */
   selectCategory(category: string): void {
     this.selectedCategory.set(category);
     this.isDropdownOpen.set(false);

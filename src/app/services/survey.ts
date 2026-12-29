@@ -57,10 +57,10 @@ export class SurveyService {
     }
 
     /**
- * Saves a new survey with all its questions and answers and reloads the list.
- * @param {NewSurvey} newSurvey - The survey data from the form.
- * @returns {Promise<number | null>} The id of the new survey, or null if saving failed.
- */
+    * Saves a new survey with all its questions and answers and reloads the list.
+    * @param {NewSurvey} newSurvey - The survey data from the form.
+    * @returns {Promise<number | null>} The id of the new survey, or null if saving failed.
+    */
     async createSurvey(newSurvey: NewSurvey): Promise<number | null> {
         const surveyId = await this.insertSurvey(newSurvey);
         if (!surveyId) {
@@ -106,10 +106,10 @@ export class SurveyService {
     }
 
     /**
-     * Inserts one question and all its answers.
-     * @param {number} surveyId - The id of the survey the question belongs to.
-     * @param {NewQuestion} question - The question data from the form.
-     */
+    * Inserts one question and all its answers.
+    * @param {number} surveyId - The id of the survey the question belongs to.
+    * @param {NewQuestion} question - The question data from the form.
+    */
     private async insertQuestion(surveyId: number, question: NewQuestion): Promise<void> {
         const { data, error } = await this.supabase
             .from('questions')

@@ -15,8 +15,8 @@ export class Home implements OnInit {
   surveyService = inject(SurveyService);
 
   /**
-   * Loads all surveys when the component is initialized.
-   */
+  * Loads all surveys when the component is initialized.
+  */
   ngOnInit(): void {
     this.surveyService.loadSurveys();
   }

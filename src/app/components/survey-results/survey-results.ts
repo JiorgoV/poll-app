@@ -19,11 +19,11 @@ export class SurveyResults {
   );
 
   /**
-   * Calculates the share of votes for one answer of a question.
-   * @param {Question} question - The question the answer belongs to.
-   * @param {Answer} answer - The answer to calculate the share for.
-   * @returns {number} The share of votes in percent, rounded.
-   */
+  * Calculates the share of votes for one answer of a question.
+  * @param {Question} question - The question the answer belongs to.
+  * @param {Answer} answer - The answer to calculate the share for.
+  * @returns {number} The share of votes in percent, rounded.
+  */
   getPercent(question: Question, answer: Answer): number {
     const total = question.answers.reduce((sum, item) => sum + item.votes, 0);
     return total === 0 ? 0 : Math.round((answer.votes / total) * 100);
@@ -32,8 +32,8 @@ export class SurveyResults {
   isOpen = signal(false);
 
   /**
-   * Shows or hides the results on mobile.
-   */
+  * Shows or hides the results on mobile.
+  */
   toggleResults(): void {
     this.isOpen.update((open: any) => !open);
   }
