@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { DialogService } from '../../services/dialog';
 import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { CATEGORIES } from '../../models/survey.model';
@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
   styleUrl: './create-survey-dialog.scss',
   templateUrl: './create-survey-dialog.html',
 })
-export class CreateSurveyDialog {
+export class CreateSurveyDialog implements OnInit, OnDestroy {
   dialogService = inject(DialogService);
   surveyService = inject(SurveyService);
   toastService = inject(ToastService)
@@ -142,6 +142,20 @@ export class CreateSurveyDialog {
       this.toastService.show('Your survey is now published');
       this.router.navigate(['/survey', surveyId]);
     }
+  }
+
+  /**
+  * Prevents the page behind the dialog from scrolling.
+  */
+  ngOnInit(): void {
+    document.body.classList.add('no-scroll');
+  }
+
+  /**
+  * Allows the page to scroll again when the dialog is closed.
+  */
+  ngOnDestroy(): void {
+    document.body.classList.remove('no-scroll');
   }
 
 }

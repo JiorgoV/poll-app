@@ -35,3 +35,7 @@ body {
   background-color: var(--color-bg-dark);
   color: var(--color-white);
 }
+
+.no-scroll {
+  overflow: hidden;
+}

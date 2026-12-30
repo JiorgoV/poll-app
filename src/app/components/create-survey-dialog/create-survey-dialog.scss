@@ -1,16 +1,18 @@
 .dialog-overlay {
+  overscroll-behavior: contain;
   position: fixed;
   inset: 0;
   z-index: 100;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   overflow-y: auto;
   padding: 40px 0;
   background-color: rgba(0, 0, 0, 0.6);
 }
 
 .dialog {
+  max-height: calc(100vh - 80px);
   display: flex;
   flex-direction: column;
   gap: 48px;
@@ -58,12 +60,18 @@
 }
 
 .dialog__form {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 48px;
 }
 
 .dialog__panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: var(--color-orange) transparent;
   display: flex;
   flex-direction: column;
   gap: 64px;
@@ -268,18 +276,6 @@
 }
 
 @media (max-width: 1024px) {
-  .dialog {
-    padding: 40px 32px;
-  }
-
-  .dialog__top,
-  .dialog__questions {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-}
-
-@media (max-width: 768px) {
   .dialog-overlay {
     flex-direction: column;
     justify-content: flex-start;
@@ -296,6 +292,7 @@
   }
 
   .dialog {
+    max-height: none;
     gap: 24px;
     min-height: 100%;
     padding: 24px 16px;
@@ -321,6 +318,7 @@
   }
 
   .dialog__panel {
+    overflow-y: visible;
     gap: 32px;
     padding: 24px 16px;
     border-radius: 0 40px 0 0;
