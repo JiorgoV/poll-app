@@ -92,9 +92,7 @@
   :host {
     flex-basis: auto;
   }
-}
 
-@media (max-width: 768px) {
   .survey-results__toggle {
     display: block;
     align-self: flex-start;
@@ -111,7 +109,9 @@
   .survey-results__content--collapsed {
     display: none;
   }
+}
 
+@media (max-width: 768px) {
   .survey-results {
     padding: 32px 24px 0;
   }
