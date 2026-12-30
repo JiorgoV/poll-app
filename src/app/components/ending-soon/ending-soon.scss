@@ -5,12 +5,18 @@
 }
 
 .ending-soon__cards {
-  padding-top: 32px;
   display: flex;
   gap: 32px;
+  padding-top: 32px;
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--color-orange) transparent;
 }
 
 .ending-soon__card {
+  flex-shrink: 0;
+  scroll-snap-align: start;
   width: 321px;
   height: 310px;
   border-top-right-radius: 80px;
@@ -48,19 +54,6 @@
   display: block;
   color: inherit;
   text-decoration: none;
-}
-
-@media (max-width: 1024px) {
-  .ending-soon__cards {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .ending-soon__card {
-    flex-shrink: 0;
-    scroll-snap-align: start;
-  }
 }
 
 @media (max-width: 768px) {
